@@ -4,6 +4,52 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="UP_Ryzhukhin_app_17_var.MainWindow"
-        Title="UP_Ryzhukhin_app_17_var">
-    Welcome to Avalonia!
+        Title="Расчёт футбольной команды">
+
+    <Window.Styles>
+        <StyleInclude Source="/Styles/MyStyles.axaml"></StyleInclude>
+    </Window.Styles>
+
+
+    <!--Название приложения-->
+    <Grid RowDefinitions="Auto,*,Auto" Background="DarkGreen">
+        <StackPanel Grid.Row="0" Height="">
+            <TextBlock Margin="20">Расчёт футбольной команды</TextBlock>
+        </StackPanel>
+
+
+        <!--Поля и кнопки-->
+        <StackPanel Grid.Row="1">
+             <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                 <Label Content="Название футбольной команды" Classes="Input"></Label>
+                 <TextBox Width="200" Classes="Input"></TextBox> 
+             </StackPanel>   
+             <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                 <Label Content="Введите количество забитых голов" Classes="Input"></Label>
+                 <TextBox Width="200" Classes="Input"></TextBox> 
+             </StackPanel>   
+             <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                 <Label Content="Введите количество пропущенных голов" Classes="Input"></Label>
+                 <TextBox Width="200" Classes="Input"></TextBox> 
+             </StackPanel>   
+
+            <StackPanel Orientation="Horizontal" Width="20" Classes="Buttons">
+                <Button Classes="Clear">Удалить</Button>
+                <Button Classes="Calc">Рассчитать</Button>
+            </StackPanel>
+        </StackPanel>
+
+        <!--Результаты расчёта-->
+        <StackPanel Grid.Row="2" MaxHeight="210" ClipToBounds="True">
+            <TextBlock>Команда: </TextBlock>
+            <TextBlock>Забитых голов: </TextBlock>
+            <TextBlock>Пропущенных голов: </TextBlock>
+            <TextBlock>Разница между З и П голов: </TextBlock>
+            <TextBlock>Соотношение: </TextBlock>
+            <TextBlock>Стиль игры: </TextBlock>
+        </StackPanel>
+
+
+    </Grid>
+
 </Window>
