@@ -24,16 +24,63 @@ public partial class MainWindow : Window
         var goalScoreText = InputGoalScored.Text;
         var goalConcText = InputGoalConceded.Text;
 
+        int goalScore = 0;
+        int goalConc = 0;
+
         if (string.IsNullOrEmpty(teamName) || string.IsNullOrEmpty(goalScoreText) || string.IsNullOrEmpty(goalConcText))
         {
             StatusBar.Text = "Введите все поля";
+            return;
+        }
+
+        if (!int.TryParse(goalScoreText, out goalScore) || !int.TryParse(goalConcText, out goalConc))
+        {
+            StatusBar.Text = "Поля 'Забитые голы' и 'Пропущенные голы' должны быть целыми числами";
+            return;
+        }
+
+
+        if (DiffRadio.IsChecked == true)
+        {
+            int diff = goalScore - goalConc;
+            StatusBar.Text = "Разница голов: " + diff;
+        }
+        else if (RatRadio.IsChecked == true)
+        {
+            if (goalConc == 0)
+            {
+                StatusBar.Text = "Соотношение невозможна при делении на ноль";
+            }
+            else
+            {
+                double rat = (double)goalScore / goalConc;
+                StatusBar.Text = "Соотношение голов: " + rat.ToString("0.00");
+            }
+        }
+        else if (StyleRadio.IsChecked == true)
+        {
+            string style = "";
+            
+            if (goalScore > goalConc)
+            {
+                style = "Атакующая";
+            }
+            else if (goalScore < goalConc)
+            {
+                style = "Оборонительная";
+            }
+            else if (goalScore == goalConc)
+            {
+                style = "Сбалансированная";
+            }
+
+            StatusBar.Text = "Стиль игры: " + style;
         }
         else
         {
-            StatusBar.Text = $"Команда: {teamName}, " +
-            $"Количество забитых голов: {goalScoreText}, " +
-            $"Количество пропущенных голов: {goalConcText}";
+            StatusBar.Text = "Выберите вариант расчёта";
         }
+
     }
 
 }

@@ -39,14 +39,17 @@
             </StackPanel>
 
             <Grid ColumnDefinitions="Auto, Auto">
-                <StackPanel Grid.Column="0" Spacing="5">
+                <StackPanel Grid.Column="0" Margin="20 0" Spacing="5">
                      <TextBlock>Выбор расчёта</TextBlock>
-                <RadioButton GroupName="CalcSelect" Content="Разность голов" Classes="RadioStyle"></RadioButton>
-                <RadioButton GroupName="CalcSelect" Content="Соотношение голов" Classes="RadioStyle"></RadioButton>
-                <RadioButton GroupName="CalcSelect" Content="Стиль игры" Classes="RadioStyle"></RadioButton>
+                <RadioButton GroupName="CalcSelect" Content="Разность голов" 
+                             Classes="RadioStyle" x:Name="DiffRadio"></RadioButton>
+                <RadioButton GroupName="CalcSelect" Content="Соотношение голов" 
+                             Classes="RadioStyle" x:Name="RatRadio"></RadioButton>
+                <RadioButton GroupName="CalcSelect" Content="Стиль игры" 
+                             Classes="RadioStyle" x:Name="StyleRadio"></RadioButton>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Margin="60,70,0,0" Spacing="10">
-                      <TextBlock x:Name="StatusBar">Пример статуса</TextBlock>
+                      <TextBlock x:Name="StatusBar"></TextBlock>
                 </StackPanel>
             </Grid>
     
