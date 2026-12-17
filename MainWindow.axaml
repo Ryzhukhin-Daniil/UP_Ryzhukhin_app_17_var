@@ -22,31 +22,26 @@
         <StackPanel Grid.Row="1">
              <StackPanel Orientation="Horizontal" Width="800" Height="50">
                  <Label Content="Название футбольной команды" Classes="Input"></Label>
-                 <TextBox Width="200" Classes="Input"></TextBox> 
+                 <TextBox Width="200" Classes="Input" x:Name="InputTeamName"></TextBox> 
              </StackPanel>   
              <StackPanel Orientation="Horizontal" Width="800" Height="50">
                  <Label Content="Введите количество забитых голов" Classes="Input"></Label>
-                 <TextBox Width="200" Classes="Input"></TextBox> 
+                 <TextBox Width="200" Classes="Input" x:Name="InputGoalScored"></TextBox> 
              </StackPanel>   
              <StackPanel Orientation="Horizontal" Width="800" Height="50">
                  <Label Content="Введите количество пропущенных голов" Classes="Input"></Label>
-                 <TextBox Width="200" Classes="Input"></TextBox> 
+                 <TextBox Width="200" Classes="Input" x:Name="InputGoalConceded"></TextBox> 
              </StackPanel>   
 
             <StackPanel Orientation="Horizontal" Width="20" Classes="Buttons">
-                <Button Classes="Clear">Удалить</Button>
-                <Button Classes="Calc">Рассчитать</Button>
+                <Button Classes="Clear" Click="ButtonClear_Click">Удалить</Button>
+                <Button Classes="Calc" Click="ButtonCalc_Click">Рассчитать</Button>
             </StackPanel>
         </StackPanel>
 
         <!--Результаты расчёта-->
-        <StackPanel Grid.Row="2" MaxHeight="210" ClipToBounds="True">
-            <TextBlock>Команда: </TextBlock>
-            <TextBlock>Забитых голов: </TextBlock>
-            <TextBlock>Пропущенных голов: </TextBlock>
-            <TextBlock>Разница между З и П голов: </TextBlock>
-            <TextBlock>Соотношение: </TextBlock>
-            <TextBlock>Стиль игры: </TextBlock>
+        <StackPanel Grid.Row="2" MinHeight="1" MaxHeight="210" ClipToBounds="True">
+            <TextBlock x:Name="StatusBar"></TextBlock>
         </StackPanel>
 
 
