@@ -2,60 +2,59 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="using:UP_Ryzhukhin_app_17_var"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="UP_Ryzhukhin_app_17_var.MainWindow"
+        x:DataType="local:MainWindow"
         Title="Расчёт футбольной команды">
 
     <Window.Styles>
         <StyleInclude Source="/Styles/MyStyles.axaml"></StyleInclude>
     </Window.Styles>
 
-
-    <!--Название приложения-->
     <Grid RowDefinitions="Auto,*,Auto" Background="DarkGreen">
         <StackPanel Grid.Row="0" Height="">
+            <StackPanel Grid.Column="0"
+                        Orientation="Horizontal" Margin="20 10" Spacing="5">
+                <RadioButton GroupName="CalcSelect" Content="Разность голов"
+                             Classes="RadioStyle" x:Name="DiffRadio"
+                             IsCheckedChanged="OnRadioChanged"></RadioButton>
+                <RadioButton GroupName="CalcSelect" Content="Соотношение голов"
+                             Classes="RadioStyle" x:Name="RatRadio"
+                             IsCheckedChanged="OnRadioChanged"></RadioButton>
+                <RadioButton GroupName="CalcSelect" Content="Стиль игры"
+                             Classes="RadioStyle" x:Name="StyleRadio"
+                             IsCheckedChanged="OnRadioChanged"></RadioButton>
+            </StackPanel>
             <TextBlock Margin="20">Расчёт футбольной команды</TextBlock>
         </StackPanel>
 
-
-        <!--Поля и кнопки-->
         <StackPanel Grid.Row="1">
-             <StackPanel Orientation="Horizontal" Width="800" Height="50">
-                 <Label Content="Название футбольной команды" Classes="Input"></Label>
-                 <TextBox Width="200" Classes="Input" x:Name="InputTeamName"></TextBox> 
-             </StackPanel>   
-             <StackPanel Orientation="Horizontal" Width="800" Height="50">
-                 <Label Content="Введите количество забитых голов" Classes="Input"></Label>
-                 <TextBox Width="200" Classes="Input" x:Name="InputGoalScored"></TextBox> 
-             </StackPanel>   
-             <StackPanel Orientation="Horizontal" Width="800" Height="50">
-                 <Label Content="Введите количество пропущенных голов" Classes="Input"></Label>
-                 <TextBox Width="200" Classes="Input" x:Name="InputGoalConceded"></TextBox> 
-             </StackPanel>   
+            <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                <Label Content="Название футбольной команды" Classes="Input"></Label>
+                <TextBox Width="200" Classes="Input" x:Name="InputTeamName"
+                         TextChanged="OnInputChanged"></TextBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                <Label Content="Введите количество забитых голов" Classes="Input"></Label>
+                <TextBox Width="200" Classes="Input" x:Name="InputGoalScored"
+                         TextChanged="OnInputChanged"></TextBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                <Label Content="Введите количество пропущенных голов" Classes="Input"></Label>
+                <TextBox Width="200" Classes="Input" x:Name="InputGoalConceded"
+                         TextChanged="OnInputChanged"></TextBox>
+            </StackPanel>
 
             <StackPanel Orientation="Horizontal" Width="20" Classes="Buttons">
                 <Button Classes="Clear" Click="ButtonClear_Click">Удалить</Button>
-                <Button Classes="Calc" Click="ButtonCalc_Click">Рассчитать</Button>
             </StackPanel>
 
             <Grid ColumnDefinitions="Auto, Auto">
-                <StackPanel Grid.Column="0" Margin="20 0" Spacing="5">
-                     <TextBlock>Выбор расчёта</TextBlock>
-                <RadioButton GroupName="CalcSelect" Content="Разность голов" 
-                             Classes="RadioStyle" x:Name="DiffRadio"></RadioButton>
-                <RadioButton GroupName="CalcSelect" Content="Соотношение голов" 
-                             Classes="RadioStyle" x:Name="RatRadio"></RadioButton>
-                <RadioButton GroupName="CalcSelect" Content="Стиль игры" 
-                             Classes="RadioStyle" x:Name="StyleRadio"></RadioButton>
-                </StackPanel>
                 <StackPanel Grid.Column="1" Margin="60,70,0,0" Spacing="10">
-                      <TextBlock x:Name="StatusBar"></TextBlock>
+                    <TextBlock Text="{Binding StatusBar}"></TextBlock>
                 </StackPanel>
             </Grid>
-    
         </StackPanel>
-
-
     </Grid>
-
 </Window>
