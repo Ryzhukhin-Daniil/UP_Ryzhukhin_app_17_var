@@ -3,7 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="using:UP_Ryzhukhin_app_17_var"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
         x:Class="UP_Ryzhukhin_app_17_var.MainWindow"
         x:DataType="local:MainWindow"
         Title="Расчёт футбольной команды">
@@ -12,49 +12,68 @@
         <StyleInclude Source="/Styles/MyStyles.axaml"></StyleInclude>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,*,Auto" Background="DarkGreen">
-        <StackPanel Grid.Row="0" Height="">
-            <StackPanel Grid.Column="0"
-                        Orientation="Horizontal" Margin="20 10" Spacing="5">
-                <RadioButton GroupName="CalcSelect" Content="Разность голов"
-                             Classes="RadioStyle" x:Name="DiffRadio"
-                             IsCheckedChanged="OnRadioChanged"></RadioButton>
-                <RadioButton GroupName="CalcSelect" Content="Соотношение голов"
-                             Classes="RadioStyle" x:Name="RatRadio"
-                             IsCheckedChanged="OnRadioChanged"></RadioButton>
-                <RadioButton GroupName="CalcSelect" Content="Стиль игры"
-                             Classes="RadioStyle" x:Name="StyleRadio"
-                             IsCheckedChanged="OnRadioChanged"></RadioButton>
-            </StackPanel>
-            <TextBlock Margin="20">Расчёт футбольной команды</TextBlock>
+    <DockPanel Background="DarkGreen">
+
+        <!-- Главное меню -->
+        <Menu DockPanel.Dock="Top" Classes="ButtonMenu">
+            <MenuItem Header="Расчёт" Classes="ButtonMenu">
+                <MenuItem Header="Разность голов" Click="Diff_Click"/>
+                <MenuItem Header="Соотношение голов" Click="Rat_Click"/>
+                <MenuItem Header="Стиль игры" Click="Style_Click"/>
+                <Separator/>
+                <MenuItem Header="Сбросить поля" Click="ButtonClear_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="Настройки" Classes="ButtonMenu">
+                <MenuItem Header="Параметры окна" Click="Settings_Click"/>
+            </MenuItem>
+
+            <MenuItem Header="Вид" Classes="ButtonMenu">
+                <MenuItem Header="Показать панель инструментов" 
+                          ToggleType="CheckBox" 
+                          IsChecked="{Binding IsToolBarVisible, Mode=TwoWay}"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- Панель инструментов -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="5" Margin="5"
+                    IsVisible="{Binding IsToolBarVisible}">
+            <Button Content="Разность голов" Click="Diff_Click" Classes="ButtonDock"/>
+            <Button Content="Соотношение голов" Click="Rat_Click" Classes="ButtonDock"/>
+            <Button Content="Стиль игры" Click="Style_Click" Classes="ButtonDock"/>
+            <Button Content="Сбросить" Click="ButtonClear_Click" Classes="ButtonDock"/>
         </StackPanel>
 
-        <StackPanel Grid.Row="1">
-            <StackPanel Orientation="Horizontal" Width="800" Height="50">
-                <Label Content="Название футбольной команды" Classes="Input"></Label>
-                <TextBox Width="200" Classes="Input" x:Name="InputTeamName"
-                         TextChanged="OnInputChanged"></TextBox>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" Width="800" Height="50">
-                <Label Content="Введите количество забитых голов" Classes="Input"></Label>
-                <TextBox Width="200" Classes="Input" x:Name="InputGoalScored"
-                         TextChanged="OnInputChanged"></TextBox>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal" Width="800" Height="50">
-                <Label Content="Введите количество пропущенных голов" Classes="Input"></Label>
-                <TextBox Width="200" Classes="Input" x:Name="InputGoalConceded"
-                         TextChanged="OnInputChanged"></TextBox>
+        <!-- Основной контент -->
+        <Grid RowDefinitions="Auto,*,Auto">
+            <StackPanel Grid.Row="0">
+                <TextBlock Margin="20" Foreground="White">Расчёт футбольной команды</TextBlock>
             </StackPanel>
 
-            <StackPanel Orientation="Horizontal" Width="20" Classes="Buttons">
-                <Button Classes="Clear" Click="ButtonClear_Click">Удалить</Button>
-            </StackPanel>
+            <StackPanel Grid.Row="1">
+                <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                    <Label Content="Название футбольной команды" Classes="Input" Foreground="White"></Label>
+                    <TextBox Width="200" Classes="Input" x:Name="InputTeamName"
+                             TextChanged="OnInputChanged"></TextBox> 
+                </StackPanel>   
+                <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                    <Label Content="Введите количество забитых голов" Classes="Input" Foreground="White"></Label>
+                    <TextBox Width="200" Classes="Input" x:Name="InputGoalScored"
+                             TextChanged="OnInputChanged"></TextBox> 
+                </StackPanel>   
+                <StackPanel Orientation="Horizontal" Width="800" Height="50">
+                    <Label Content="Введите количество пропущенных голов" Classes="Input" Foreground="White"></Label>
+                    <TextBox Width="200" Classes="Input" x:Name="InputGoalConceded"
+                             TextChanged="OnInputChanged"></TextBox> 
+                </StackPanel>   
 
-            <Grid ColumnDefinitions="Auto, Auto">
-                <StackPanel Grid.Column="1" Margin="60,70,0,0" Spacing="10">
-                    <TextBlock Text="{Binding StatusBar}"></TextBlock>
-                </StackPanel>
-            </Grid>
-        </StackPanel>
-    </Grid>
+
+                <Grid ColumnDefinitions="Auto, Auto">
+                    <StackPanel Grid.Column="1" Margin="60,70,0,0" Spacing="10">
+                        <TextBlock Text="{Binding StatusBar}" Foreground="White"></TextBlock>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
 </Window>
