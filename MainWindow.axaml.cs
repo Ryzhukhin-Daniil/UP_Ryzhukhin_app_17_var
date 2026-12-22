@@ -1,5 +1,6 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -27,6 +28,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     // 1 = разность, 2 = соотношение, 3 = стиль, 0 = не выбрано
     private int currentMode = 0;
+    private string currentColor = "Green";
+    private int currentWidth = 800;
 
     public MainWindow()
     {
@@ -62,9 +65,26 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         StatusBar = "Удалены все поля";
     }
 
-    private void Settings_Click(object? sender, RoutedEventArgs e)
+    private async void Settings_Click(object? sender, RoutedEventArgs e)
     {
-        StatusBar = "Окно настроек будет добавлено на этапе 5";
+        var settings = new SettingsWindow();
+        settings.SetCurrentValues(currentColor, currentWidth);
+        await settings.ShowDialog(this);
+
+        if (settings.IsApplied)
+        {
+            currentColor = settings.SelectedColor;
+            currentWidth = settings.SelectedWidth;
+
+            // Применяем цвет
+            if (currentColor == "Green") MainDock.Background = Brushes.DarkGreen;
+            else if (currentColor == "Blue") MainDock.Background = Brushes.DarkBlue;
+            else if (currentColor == "Gray") MainDock.Background = Brushes.DarkGray;
+
+            // Применяем ширину
+            Width = currentWidth;
+
+        }
     }
 
     // --- События полей ввода ---

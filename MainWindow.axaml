@@ -12,7 +12,7 @@
         <StyleInclude Source="/Styles/MyStyles.axaml"></StyleInclude>
     </Window.Styles>
 
-    <DockPanel Background="DarkGreen">
+    <DockPanel x:Name="MainDock" Background="DarkGreen">
 
         <!-- Главное меню -->
         <Menu DockPanel.Dock="Top" Classes="ButtonMenu">
