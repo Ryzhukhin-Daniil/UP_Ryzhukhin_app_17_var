@@ -2,6 +2,7 @@
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 
 namespace UP_Ryzhukhin_app_17_var;
@@ -35,6 +36,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         InitializeComponent();
         DataContext = this;
+        LoadSettings(); // Загружаем настройки при запуске
     }
 
     // --- Обработчики меню и панели инструментов ---
@@ -84,6 +86,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             // Применяем ширину
             Width = currentWidth;
 
+            // Сохраняем настройки в файл
+            SaveSettings();
         }
     }
 
@@ -142,6 +146,47 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             string style = goalScore > goalConc ? "Атакующая" :
                           goalScore < goalConc ? "Оборонительная" : "Сбалансированная";
             StatusBar = "Стиль игры: " + style;
+        }
+    }
+
+    // --- Сохранение настроек в файл ---
+
+    private void SaveSettings()
+    {
+        using var writer = new StreamWriter("settings.txt", append: false);
+        writer.WriteLine(currentColor);
+        writer.WriteLine(currentWidth);
+    }
+
+    // --- Загрузка настроек при запуске ---
+
+    private void LoadSettings()
+    {
+        if (File.Exists("settings.txt"))
+        {
+            try
+            {
+                var lines = File.ReadAllLines("settings.txt");
+                if (lines.Length >= 2)
+                {
+                    string color = lines[0].Trim();
+                    if (int.TryParse(lines[1].Trim(), out int width))
+                    {
+                        // Применяем цвет
+                        if (color == "Green") { MainDock.Background = Brushes.DarkGreen; currentColor = "Green"; }
+                        else if (color == "Blue") { MainDock.Background = Brushes.DarkBlue; currentColor = "Blue"; }
+                        else if (color == "Gray") { MainDock.Background = Brushes.DarkGray; currentColor = "Gray"; }
+
+                        // Применяем ширину
+                        Width = width;
+                        currentWidth = width;
+                    }
+                }
+            }
+            catch
+            {
+                // Если файл повреждён — оставляем значения по умолчанию
+            }
         }
     }
 }
