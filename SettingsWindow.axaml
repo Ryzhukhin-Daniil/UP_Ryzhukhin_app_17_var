@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="UP_Ryzhukhin_app_17_var.SettingsWindow"
+         Icon="/Assets/fotbal.ico"
         Title="Настройки" Width="350" Height="280"
         WindowStartupLocation="CenterOwner">
 

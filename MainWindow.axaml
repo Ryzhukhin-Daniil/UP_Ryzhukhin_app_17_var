@@ -6,6 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
         x:Class="UP_Ryzhukhin_app_17_var.MainWindow"
         x:DataType="local:MainWindow"
+        Icon="/Assets/fotbal.ico"
         Title="Расчёт футбольной команды">
 
     <Window.Styles>
